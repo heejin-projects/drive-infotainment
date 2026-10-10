@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA DRIVE · 차량용 인포테인먼트</title>
+<meta name="description" content="HTML, CSS, JavaScript로 구현한 차량용 인포테인먼트">
+<link rel="icon" href="./favicon.svg">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./vendor/axios.min.js">
+</script>
+<script defer src="./js/data.js">
+</script>
+<script defer src="./js/maps.js">
+</script>
+<script defer src="./js/app.js">
+</script>
+</head>
+<body>
+<main class="cockpit" style="--accent:#8bddd0">
+<div class="outer-brand">
+<span class="brand-mark">A</span>
+<span>AURA <b>DRIVE</b>
+</span>
+<small>YOUR SPACE. YOUR JOURNEY.</small>
+</div>
+<div class="dashboard-texture" aria-hidden="true">
+</div>
+<section class="tablet" aria-label="차량용 인포테인먼트">
+<header class="statusbar">
+<div class="status-left">
+<span class="brand-mark mini">A</span>
+<span class="clock">19:50</span>
+<span class="header-date">10월 10일 토요일</span>
+</div>
+<div class="status-right">
+<span class="header-weather">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+<circle cx="12" cy="12" r="4">
+</circle>
+<path d="M12 2v2">
+</path>
+<path d="M12 20v2">
+</path>
+<path d="m4.93 4.93 1.41 1.41">
+</path>
+<path d="m17.66 17.66 1.41 1.41">
+</path>
+<path d="M2 12h2">
+</path>
+<path d="M20 12h2">
+</path>
+<path d="m6.34 17.66-1.41 1.41">
+</path>
+<path d="m19.07 4.93-1.41 1.41">
+</path>
+</svg>22° <small>예시</small>
+</span>
+<span class="divider">
+</span>
+<span class="status-signal">
+<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-signal" aria-hidden="true">
+<path d="M2 20h.01">
+</path>
+<path d="M7 20v-4">
+</path>
+<path d="M12 20v-8">
+</path>
+<path d="M17 20V8">
+</path>
+<path d="M22 4v16">
+</path>
+</svg>DEMO</span>
+<button class="icon-button" aria-label="설정">
+<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings2 lucide-settings-2" aria-hidden="true">
+<path d="M14 17H5">
+</path>
+<path d="M19 7h-9">
+</path>
+<circle cx="17" cy="17" r="3">
+</circle>
+<circle cx="7" cy="7" r="3">
+</circle>
+</svg>
+</button>
+<span class="avatar-small">드</span>
+</div>
+</header>
+<div class="workspace home">
+</div>
+<footer class="bottom-bar">
+<div class="footer-brand">AURA<span> OS 1.0</span>
+</div>
+<nav aria-label="주 메뉴">
+<button class="active" aria-current="page">
+<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house" aria-hidden="true">
+<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8">
+</path>
+<path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z">
+</path>
+</svg>
+<span>홈</span>
+</button>
+<button class="">
+<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-navigation" aria-hidden="true">
+<polygon points="3 11 22 2 13 21 11 13 3 11">
+</polygon>
+</svg>
+<span>내비게이션</span>
+</button>
+<button class="">
+<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+<circle cx="12" cy="12" r="4">
+</circle>
+<path d="M12 2v2">
+</path>
+<path d="M12 20v2">
+</path>
+<path d="m4.93 4.93 1.41 1.41">
+</path>
+<path d="m17.66 17.66 1.41 1.41">
+</path>
+<path d="M2 12h2">
+</path>
+<path d="M20 12h2">
+</path>
+<path d="m6.34 17.66-1.41 1.41">
+</path>
+<path d="m19.07 4.93-1.41 1.41">
+</path>
+</svg>
+<span>날씨</span>
+</button>
+</nav>
+<div class="footer-right">
+<span class="pulse-dot">
+</span>데모 모드</div>
+</footer>
+</section>
+<div class="under-tablet">
+<span>DESIGNED AROUND YOU.</span>
+<span>AURA DRIVE <i>
+</i> INFOTAINMENT CONCEPT</span>
+</div>
+</main>
+<template id="home-template">
+<aside class="profile-panel">
+<div class="profile-heading">
+<span class="eyebrow">WELCOME ABOARD</span>
+<h1>반가워요,<br>
+<span>드라이버님.</span>
+</h1>
+<p>오늘도 기분 좋은 여정을 시작하세요.</p>
+</div>
+<div class="car-visual">
+<svg viewBox="0 0 320 170" role="img" aria-label="실버 전기차 일러스트">
+<defs>
+<linearGradient id="carPaint" x1="0" y1="0" x2=".6" y2="1">
+<stop stop-color="#b4c3c7">
+</stop>
+<stop offset=".4" stop-color="#64747a">
+</stop>
+<stop offset=".7" stop-color="#35444a">
+</stop>
+<stop offset="1" stop-color="#71828b">
+</stop>
+</linearGradient>
+<linearGradient id="carGlass">
+<stop stop-color="#152228">
+</stop>
+<stop offset="1" stop-color="#3c565b">
+</stop>
+</linearGradient>
+</defs>
+<ellipse cx="163" cy="139" rx="135" ry="15" fill="#000" opacity=".4">
+</ellipse>
+<path d="M28 107 46 87 94 71Q137 23 207 46L251 83 283 98 291 122 273 133 51 137 27 121Z" fill="url(#carPaint)" stroke="#8fa3ab">
+</path>
+<path d="M104 72Q144 33 202 52L236 82Z" fill="url(#carGlass)" stroke="#9aaaae">
+</path>
+<path d="m169 46 2 33M44 101l219 12M174 82l-1 44M243 87l6 30" fill="none" stroke="#3b494e">
+</path>
+<path d="m32 107 45-5-8 7-36 7m232-9 20 5" fill="none" stroke="#b9fff4" stroke-width="4">
+</path>
+<g>
+<ellipse cx="83" cy="126" rx="22" ry="26" fill="#11191c">
+</ellipse>
+<ellipse cx="83" cy="126" rx="14" ry="18" fill="#5b6b73">
+</ellipse>
+<ellipse cx="83" cy="126" rx="7" ry="10" fill="#242e34">
+</ellipse>
+</g>
+<g>
+<ellipse cx="248" cy="126" rx="22" ry="26" fill="#11191c">
+</ellipse>
+<ellipse cx="248" cy="126" rx="14" ry="18" fill="#5b6b73">
+</ellipse>
+<ellipse cx="248" cy="126" rx="7" ry="10" fill="#242e34">
+</ellipse>
+</g>
+<path d="m120 91 13 1m60 6 13 1" stroke="#c5d4d7" stroke-width="2">
+</path>
+</svg>
+<div class="car-caption">AURA ONE <span>차량 데모</span>
+</div>
+</div>
+<div class="vehicle-state">
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-battery-charging" aria-hidden="true">
+<path d="m11 7-3 5h4l-3 5">
+</path>
+<path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935">
+</path>
+<path d="M22 14v-4">
+</path>
+<path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936">
+</path>
+</svg> 배터리</span>
+<strong>82<small>%</small>
+</strong>
+<div class="battery-track">
+<i>
+</i>
+</div>
+<p>주행 가능 거리 <b>384 km</b>
+</p>
+</div>
+<div class="profile-shortcuts">
+<button>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-navigation" aria-hidden="true">
+<polygon points="3 11 22 2 13 21 11 13 3 11">
+</polygon>
+</svg> 내비게이션<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true">
+<path d="m9 18 6-6-6-6">
+</path>
+</svg>
+</button>
+<button>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+<circle cx="12" cy="12" r="4">
+</circle>
+<path d="M12 2v2">
+</path>
+<path d="M12 20v2">
+</path>
+<path d="m4.93 4.93 1.41 1.41">
+</path>
+<path d="m17.66 17.66 1.41 1.41">
+</path>
+<path d="M2 12h2">
+</path>
+<path d="M20 12h2">
+</path>
+<path d="m6.34 17.66-1.41 1.41">
+</path>
+<path d="m19.07 4.93-1.41 1.41">
+</path>
+</svg> 날씨<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true">
+<path d="m9 18 6-6-6-6">
+</path>
+</svg>
+</button>
+</div>
+<span class="ready">
+<i>
+</i> 당신의 여정을 기다립니다</span>
+</aside>
+<section class="drive-area">
+<div class="view-title">
+<div>
+<span class="eyebrow">MAKE EVERY JOURNEY YOURS</span>
+<h2>어디로 떠나볼까요?</h2>
+</div>
+<span class="location-label">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true">
+<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+</path>
+<circle cx="12" cy="10" r="3">
+</circle>
+</svg>서울, 강남구</span>
+</div>
+<div class="navigation-layout">
+<div class="map-shell">
+<div class="map-surface">
+<svg class="demo-map" viewBox="0 0 800 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="서울 강남 일대 데모 지도">
+<defs>
+<pattern id="blocks" width="74" height="57" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+<rect width="74" height="57" fill="#202a2e">
+</rect>
+<rect x="5" y="5" width="58" height="42" rx="3" fill="#253035" stroke="#2a373b">
+</rect>
+<path d="M0 53H74M69 0V57" stroke="#344044" stroke-width="4">
+</path>
+</pattern>
+<radialGradient id="mapshade">
+<stop stop-color="#122529" stop-opacity="0">
+</stop>
+<stop offset="1" stop-color="#102025" stop-opacity=".32">
+</stop>
+</radialGradient>
+</defs>
+<rect width="800" height="470" fill="#202b2f">
+</rect>
+<g transform="translate(400 235) scale(1) translate(-400 -235)">
+<rect x="-500" y="-500" width="1800" height="1470" fill="url(#blocks)">
+</rect>
+<path d="M-60 45C120 58 150 212 305 192S574 147 670 58S797 40 870 75" stroke="#17272e" stroke-width="90" fill="none">
+</path>
+<path d="M-60 45C120 58 150 212 305 192S574 147 670 58S797 40 870 75" stroke="#243c46" stroke-width="63" fill="none">
+</path>
+<path d="m397 105 70-51 98 37-38 52-100 1zM104 226l55 19 41 58-77 19-55-37z" fill="#2b443a">
+</path>
+<g stroke="#495559" stroke-width="9" fill="none">
+<path d="M-10 358 812 237M111 470 322-20M391 490 416 280 525-20M646 490 601 310 728 0M-20 98l375 125 460 127">
+</path>
+<path d="M-10 407 800 442M220 482 267 250 342 30" stroke-width="6">
+</path>
+</g>
+<g stroke="#5a6669" stroke-width="2" fill="none" opacity=".55">
+<path d="M-10 358 812 237M111 470 322-20M391 490 416 280 525-20M646 490 601 310 728 0M-20 98l375 125 460 127">
+</path>
+</g>
+<g fill="#869599" font-size="12" font-family="Arial,sans-serif" text-anchor="middle">
+<text x="187" y="72">용산구</text>
+<text x="348" y="61">성동구</text>
+<text x="671" y="110">성수동</text>
+<text x="231" y="262">압구정동</text>
+<text x="537" y="283">청담동</text>
+<text x="362" y="361">논현동</text>
+<text x="710" y="408">삼성동</text>
+<text x="143" y="412">서초구</text>
+<text x="528" y="421">역삼동</text>
+<text x="385" y="169" fill="#78949e" letter-spacing="6">한 강</text>
+<text x="483" y="107" fill="#8fa99a">서울숲</text>
+<text x="164" y="305" fill="#8fa99a">반포한강공원</text>
+</g>
+<g fill="#3d4b50" stroke="#627176">
+<rect x="518" y="316" width="31" height="18" rx="4">
+</rect>
+<rect x="305" y="240" width="31" height="18" rx="4">
+</rect>
+</g>
+<g fill="#bfcccc" font-size="10" text-anchor="middle">
+<text x="533" y="329">50</text>
+<text x="320" y="253">3</text>
+</g>
+<circle cx="452" cy="291" r="37" fill="#8bddd0" opacity=".07">
+</circle>
+<circle cx="452" cy="291" r="23" fill="#8bddd0" opacity=".15">
+</circle>
+<circle cx="452" cy="291" r="13" fill="#243d40" stroke="#8bddd0" stroke-width="2">
+</circle>
+<path d="m452 280 7 17-7-4-7 4z" fill="#8bddd0">
+</path>
+</g>
+<rect width="800" height="470" fill="url(#mapshade)" pointer-events="none">
+</rect>
+</svg>
+</div>
+<button class="map-search">
+<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true">
+<path d="m21 21-4.34-4.34">
+</path>
+<circle cx="11" cy="11" r="8">
+</circle>
+</svg>
+<span>목적지를 검색해 보세요</span>
+<span class="search-key">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true">
+<path d="M7 7h10v10">
+</path>
+<path d="M7 17 17 7">
+</path>
+</svg>
+</span>
+</button>
+<div class="map-badge">
+<i>
+</i>서울 · 데모 지도</div>
+<div class="map-controls">
+<span class="compass">
+<b>N</b>
+<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-navigation" aria-hidden="true">
+<polygon points="3 11 22 2 13 21 11 13 3 11">
+</polygon>
+</svg>
+</span>
+<button aria-label="지도 확대">
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M12 5v14">
+</path>
+</svg>
+</button>
+<button aria-label="지도 축소">
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minus" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+</svg>
+</button>
+<button aria-label="현재 위치로 이동">
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-crosshair" aria-hidden="true">
+<circle cx="12" cy="12" r="10">
+</circle>
+<line x1="22" x2="18" y1="12" y2="12">
+</line>
+<line x1="6" x2="2" y1="12" y2="12">
+</line>
+<line x1="12" x2="12" y1="6" y2="2">
+</line>
+<line x1="12" x2="12" y1="22" y2="18">
+</line>
+</svg>
+</button>
+</div>
+<div class="map-location">
+<span class="location-dot">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-navigation" aria-hidden="true">
+<polygon points="3 11 22 2 13 21 11 13 3 11">
+</polygon>
+</svg>
+</span>
+<div>
+<small>지도 중심</small>
+<strong>서울특별시 강남구</strong>
+</div>
+<span class="map-scale">500 m<i>
+</i>
+</span>
+</div>
+</div>
+</div>
+<div class="home-bottom">
+<button class="app-tile navigation-tile">
+<span class="tile-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-navigation" aria-hidden="true">
+<polygon points="3 11 22 2 13 21 11 13 3 11">
+</polygon>
+</svg>
+</span>
+<div>
+<h3>내비게이션</h3>
+<p>새로운 목적지로, 편안하게</p>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true">
+<path d="M7 7h10v10">
+</path>
+<path d="M7 17 17 7">
+</path>
+</svg>
+</button>
+<button class="app-tile weather-tile">
+<span class="weather-art">
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+<circle cx="12" cy="12" r="4">
+</circle>
+<path d="M12 2v2">
+</path>
+<path d="M12 20v2">
+</path>
+<path d="m4.93 4.93 1.41 1.41">
+</path>
+<path d="m17.66 17.66 1.41 1.41">
+</path>
+<path d="M2 12h2">
+</path>
+<path d="M20 12h2">
+</path>
+<path d="m6.34 17.66-1.41 1.41">
+</path>
+<path d="m19.07 4.93-1.41 1.41">
+</path>
+</svg>
+</span>
+<div>
+<h3>22° <small>맑음</small>
+</h3>
+<p>서울 · 예시 날씨</p>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true">
+<path d="M7 7h10v10">
+</path>
+<path d="M7 17 17 7">
+</path>
+</svg>
+</button>
+</div>
+</section>
+</template>
+<template id="navigation-template">
+<section class="drive-area">
+<div class="view-title">
+<div>
+<span class="eyebrow">FIND YOUR NEXT DESTINATION</span>
+<h2>내비게이션</h2>
+</div>
+<span class="location-label">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true">
+<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+</path>
+<circle cx="12" cy="10" r="3">
+</circle>
+</svg>서울, 강남구</span>
+</div>
+<div class="navigation-layout">
+<aside class="search-panel">
+<form class="search-form">
+<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true">
+<path d="m21 21-4.34-4.34">
+</path>
+<circle cx="11" cy="11" r="8">
+</circle>
+</svg>
+<input aria-label="목적지 검색" placeholder="장소 또는 주소 검색" value="">
+<button aria-label="검색" type="submit">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="m12 5 7 7-7 7">
+</path>
+</svg>
+</button>
+</form>
+<div class="search-categories">
+<button>카페</button>
+<button>충전소</button>
+<button>공원</button>
+</div>
+<div class="list-heading">
+<span>추천 목적지</span>
+<small>3개</small>
+</div>
+<div class="results" aria-live="polite">
+<button class="place-result ">
+<span class="result-number">1</span>
+<span>
+<strong>서울숲</strong>
+<small>서울 성동구 뚝섬로 273</small>
+<em>공원 · 5.2 km (예시)</em>
+</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true">
+<path d="m9 18 6-6-6-6">
+</path>
+</svg>
+</button>
+<button class="place-result ">
+<span class="result-number">2</span>
+<span>
+<strong>스타필드 코엑스몰</strong>
+<small>서울 강남구 영동대로 513</small>
+<em>쇼핑 · 3.1 km (예시)</em>
+</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true">
+<path d="m9 18 6-6-6-6">
+</path>
+</svg>
+</button>
+<button class="place-result ">
+<span class="result-number">3</span>
+<span>
+<strong>한강공원 반포</strong>
+<small>서울 서초구 신반포로11길 40</small>
+<em>공원 · 4.3 km (예시)</em>
+</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true">
+<path d="m9 18 6-6-6-6">
+</path>
+</svg>
+</button>
+</div>
+<p class="data-note">데모 검색 · 서울 주요 장소 7곳</p>
+</aside>
+<div class="map-shell">
+<div class="map-surface">
+<svg class="demo-map" viewBox="0 0 800 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="서울 강남 일대 데모 지도">
+<defs>
+<pattern id="blocks" width="74" height="57" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+<rect width="74" height="57" fill="#202a2e">
+</rect>
+<rect x="5" y="5" width="58" height="42" rx="3" fill="#253035" stroke="#2a373b">
+</rect>
+<path d="M0 53H74M69 0V57" stroke="#344044" stroke-width="4">
+</path>
+</pattern>
+<radialGradient id="mapshade">
+<stop stop-color="#122529" stop-opacity="0">
+</stop>
+<stop offset="1" stop-color="#102025" stop-opacity=".32">
+</stop>
+</radialGradient>
+</defs>
+<rect width="800" height="470" fill="#202b2f">
+</rect>
+<g transform="translate(400 235) scale(1) translate(-400 -235)">
+<rect x="-500" y="-500" width="1800" height="1470" fill="url(#blocks)">
+</rect>
+<path d="M-60 45C120 58 150 212 305 192S574 147 670 58S797 40 870 75" stroke="#17272e" stroke-width="90" fill="none">
+</path>
+<path d="M-60 45C120 58 150 212 305 192S574 147 670 58S797 40 870 75" stroke="#243c46" stroke-width="63" fill="none">
+</path>
+<path d="m397 105 70-51 98 37-38 52-100 1zM104 226l55 19 41 58-77 19-55-37z" fill="#2b443a">
+</path>
+<g stroke="#495559" stroke-width="9" fill="none">
+<path d="M-10 358 812 237M111 470 322-20M391 490 416 280 525-20M646 490 601 310 728 0M-20 98l375 125 460 127">
+</path>
+<path d="M-10 407 800 442M220 482 267 250 342 30" stroke-width="6">
+</path>
+</g>
+<g stroke="#5a6669" stroke-width="2" fill="none" opacity=".55">
+<path d="M-10 358 812 237M111 470 322-20M391 490 416 280 525-20M646 490 601 310 728 0M-20 98l375 125 460 127">
+</path>
+</g>
+<g fill="#869599" font-size="12" font-family="Arial,sans-serif" text-anchor="middle">
+<text x="187" y="72">용산구</text>
+<text x="348" y="61">성동구</text>
+<text x="671" y="110">성수동</text>
+<text x="231" y="262">압구정동</text>
+<text x="537" y="283">청담동</text>
+<text x="362" y="361">논현동</text>
+<text x="710" y="408">삼성동</text>
+<text x="143" y="412">서초구</text>
+<text x="528" y="421">역삼동</text>
+<text x="385" y="169" fill="#78949e" letter-spacing="6">한 강</text>
+<text x="483" y="107" fill="#8fa99a">서울숲</text>
+<text x="164" y="305" fill="#8fa99a">반포한강공원</text>
+</g>
+<g fill="#3d4b50" stroke="#627176">
+<rect x="518" y="316" width="31" height="18" rx="4">
+</rect>
+<rect x="305" y="240" width="31" height="18" rx="4">
+</rect>
+</g>
+<g fill="#bfcccc" font-size="10" text-anchor="middle">
+<text x="533" y="329">50</text>
+<text x="320" y="253">3</text>
+</g>
+<circle cx="452" cy="291" r="37" fill="#8bddd0" opacity=".07">
+</circle>
+<circle cx="452" cy="291" r="23" fill="#8bddd0" opacity=".15">
+</circle>
+<circle cx="452" cy="291" r="13" fill="#243d40" stroke="#8bddd0" stroke-width="2">
+</circle>
+<path d="m452 280 7 17-7-4-7 4z" fill="#8bddd0">
+</path>
+</g>
+<rect width="800" height="470" fill="url(#mapshade)" pointer-events="none">
+</rect>
+</svg>
+</div>
+<div class="map-badge">
+<i>
+</i>서울 · 데모 지도</div>
+<div class="map-controls">
+<span class="compass">
+<b>N</b>
+<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-navigation" aria-hidden="true">
+<polygon points="3 11 22 2 13 21 11 13 3 11">
+</polygon>
+</svg>
+</span>
+<button aria-label="지도 확대">
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M12 5v14">
+</path>
+</svg>
+</button>
+<button aria-label="지도 축소">
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minus" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+</svg>
+</button>
+<button aria-label="현재 위치로 이동">
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-crosshair" aria-hidden="true">
+<circle cx="12" cy="12" r="10">
+</circle>
+<line x1="22" x2="18" y1="12" y2="12">
+</line>
+<line x1="6" x2="2" y1="12" y2="12">
+</line>
+<line x1="12" x2="12" y1="6" y2="2">
+</line>
+<line x1="12" x2="12" y1="22" y2="18">
+</line>
+</svg>
+</button>
+</div>
+<div class="map-location">
+<span class="location-dot">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-navigation" aria-hidden="true">
+<polygon points="3 11 22 2 13 21 11 13 3 11">
+</polygon>
+</svg>
+</span>
+<div>
+<small>지도 중심</small>
+<strong>서울특별시 강남구</strong>
+</div>
+<span class="map-scale">500 m<i>
+</i>
+</span>
+</div>
+</div>
+</div>
+</section>
+</template>
+<template id="weather-template">
+<section class="weather-page">
+<div class="view-title">
+<div>
+<span class="eyebrow">A GOOD DAY TO GO SOMEWHERE</span>
+<h2>여정의 날씨</h2>
+</div>
+<span class="location-label">
+<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true">
+<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+</path>
+<circle cx="12" cy="10" r="3">
+</circle>
+</svg>서울, 강남구<span class="sample-tag">예시 데이터</span>
+</span>
+</div>
+<div class="weather-summary">
+<div>
+<span class="eyebrow">오늘의 날씨 · 데모</span>
+<div class="big-temperature">22<span>°</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+<circle cx="12" cy="12" r="4">
+</circle>
+<path d="M12 2v2">
+</path>
+<path d="M12 20v2">
+</path>
+<path d="m4.93 4.93 1.41 1.41">
+</path>
+<path d="m17.66 17.66 1.41 1.41">
+</path>
+<path d="M2 12h2">
+</path>
+<path d="M20 12h2">
+</path>
+<path d="m6.34 17.66-1.41 1.41">
+</path>
+<path d="m19.07 4.93-1.41 1.41">
+</path>
+</svg>
+</div>
+<h3>맑음<span>당신의 다음 여정을 준비하세요</span>
+</h3>
+</div>
+<div class="weather-stats">
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true">
+<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z">
+</path>
+<path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97">
+</path>
+</svg>
+<span>습도</span>
+<strong>45<small>%</small>
+</strong>
+</div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind" aria-hidden="true">
+<path d="M12.8 19.6A2 2 0 1 0 14 16H2">
+</path>
+<path d="M17.5 8a2.5 2.5 0 1 1 2 4H2">
+</path>
+<path d="M9.8 4.4A2 2 0 1 1 11 8H2">
+</path>
+</svg>
+<span>풍속</span>
+<strong>2.1<small>m/s</small>
+</strong>
+</div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud" aria-hidden="true">
+<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z">
+</path>
+</svg>
+<span>예보 간격</span>
+<strong>3<small>시간</small>
+</strong>
+</div>
+</div>
+</div>
+<div class="forecast-toolbar">
+<div class="day-tabs">
+<button class="active">다음 24시간</button>
+<button class="">2일차</button>
+<button class="">3일차</button>
+<button class="">4일차</button>
+<button class="">5일차</button>
+</div>
+<div class="forecast-actions">
+<button aria-label="날씨 카드 스타일 변경" aria-pressed="false">
+<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers" aria-hidden="true">
+<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z">
+</path>
+<path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12">
+</path>
+<path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17">
+</path>
+</svg>
+<span>간결한 카드</span>
+</button>
+<button aria-label="날씨 스크롤 방향 전환" aria-pressed="false">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list" aria-hidden="true">
+<path d="M3 5h.01">
+</path>
+<path d="M3 12h.01">
+</path>
+<path d="M3 19h.01">
+</path>
+<path d="M8 5h13">
+</path>
+<path d="M8 12h13">
+</path>
+<path d="M8 19h13">
+</path>
+</svg>
+<span>세로 보기</span>
+</button>
+</div>
+</div>
+<div class="forecast-list " aria-label="시간대별 예보">
+<article class="forecast-card first">
+<span>10. 10. · 19:50</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+<circle cx="12" cy="12" r="4">
+</circle>
+<path d="M12 2v2">
+</path>
+<path d="M12 20v2">
+</path>
+<path d="m4.93 4.93 1.41 1.41">
+</path>
+<path d="m17.66 17.66 1.41 1.41">
+</path>
+<path d="M2 12h2">
+</path>
+<path d="M20 12h2">
+</path>
+<path d="m6.34 17.66-1.41 1.41">
+</path>
+<path d="m19.07 4.93-1.41 1.41">
+</path>
+</svg>
+<strong>22°</strong>
+<p>맑음</p>
+<div>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true">
+<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z">
+</path>
+<path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97">
+</path>
+</svg>45%</span>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind" aria-hidden="true">
+<path d="M12.8 19.6A2 2 0 1 0 14 16H2">
+</path>
+<path d="M17.5 8a2.5 2.5 0 1 1 2 4H2">
+</path>
+<path d="M9.8 4.4A2 2 0 1 1 11 8H2">
+</path>
+</svg>2.1 m/s</span>
+</div>
+</article>
+<article class="forecast-card ">
+<span>10. 10. · 22:50</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+<circle cx="12" cy="12" r="4">
+</circle>
+<path d="M12 2v2">
+</path>
+<path d="M12 20v2">
+</path>
+<path d="m4.93 4.93 1.41 1.41">
+</path>
+<path d="m17.66 17.66 1.41 1.41">
+</path>
+<path d="M2 12h2">
+</path>
+<path d="M20 12h2">
+</path>
+<path d="m6.34 17.66-1.41 1.41">
+</path>
+<path d="m19.07 4.93-1.41 1.41">
+</path>
+</svg>
+<strong>23°</strong>
+<p>맑음</p>
+<div>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true">
+<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z">
+</path>
+<path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97">
+</path>
+</svg>43%</span>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind" aria-hidden="true">
+<path d="M12.8 19.6A2 2 0 1 0 14 16H2">
+</path>
+<path d="M17.5 8a2.5 2.5 0 1 1 2 4H2">
+</path>
+<path d="M9.8 4.4A2 2 0 1 1 11 8H2">
+</path>
+</svg>2.7 m/s</span>
+</div>
+</article>
+<article class="forecast-card ">
+<span>10. 11. · 01:50</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+<circle cx="12" cy="12" r="4">
+</circle>
+<path d="M12 2v2">
+</path>
+<path d="M12 20v2">
+</path>
+<path d="m4.93 4.93 1.41 1.41">
+</path>
+<path d="m17.66 17.66 1.41 1.41">
+</path>
+<path d="M2 12h2">
+</path>
+<path d="M20 12h2">
+</path>
+<path d="m6.34 17.66-1.41 1.41">
+</path>
+<path d="m19.07 4.93-1.41 1.41">
+</path>
+</svg>
+<strong>21°</strong>
+<p>맑음</p>
+<div>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true">
+<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z">
+</path>
+<path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97">
+</path>
+</svg>48%</span>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind" aria-hidden="true">
+<path d="M12.8 19.6A2 2 0 1 0 14 16H2">
+</path>
+<path d="M17.5 8a2.5 2.5 0 1 1 2 4H2">
+</path>
+<path d="M9.8 4.4A2 2 0 1 1 11 8H2">
+</path>
+</svg>3.3 m/s</span>
+</div>
+</article>
+<article class="forecast-card ">
+<span>10. 11. · 04:50</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud" aria-hidden="true">
+<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z">
+</path>
+</svg>
+<strong>19°</strong>
+<p>구름 조금</p>
+<div>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true">
+<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z">
+</path>
+<path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97">
+</path>
+</svg>55%</span>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind" aria-hidden="true">
+<path d="M12.8 19.6A2 2 0 1 0 14 16H2">
+</path>
+<path d="M17.5 8a2.5 2.5 0 1 1 2 4H2">
+</path>
+<path d="M9.8 4.4A2 2 0 1 1 11 8H2">
+</path>
+</svg>3.9 m/s</span>
+</div>
+</article>
+<article class="forecast-card ">
+<span>10. 11. · 07:50</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud" aria-hidden="true">
+<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z">
+</path>
+</svg>
+<strong>18°</strong>
+<p>구름 조금</p>
+<div>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true">
+<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z">
+</path>
+<path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97">
+</path>
+</svg>59%</span>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind" aria-hidden="true">
+<path d="M12.8 19.6A2 2 0 1 0 14 16H2">
+</path>
+<path d="M17.5 8a2.5 2.5 0 1 1 2 4H2">
+</path>
+<path d="M9.8 4.4A2 2 0 1 1 11 8H2">
+</path>
+</svg>2.1 m/s</span>
+</div>
+</article>
+<article class="forecast-card ">
+<span>10. 11. · 10:50</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud-rain" aria-hidden="true">
+<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242">
+</path>
+<path d="M16 14v6">
+</path>
+<path d="M8 14v6">
+</path>
+<path d="M12 16v6">
+</path>
+</svg>
+<strong>17°</strong>
+<p>가벼운 비</p>
+<div>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true">
+<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z">
+</path>
+<path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97">
+</path>
+</svg>62%</span>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind" aria-hidden="true">
+<path d="M12.8 19.6A2 2 0 1 0 14 16H2">
+</path>
+<path d="M17.5 8a2.5 2.5 0 1 1 2 4H2">
+</path>
+<path d="M9.8 4.4A2 2 0 1 1 11 8H2">
+</path>
+</svg>2.7 m/s</span>
+</div>
+</article>
+<article class="forecast-card ">
+<span>10. 11. · 13:50</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud" aria-hidden="true">
+<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z">
+</path>
+</svg>
+<strong>19°</strong>
+<p>구름 조금</p>
+<div>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true">
+<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z">
+</path>
+<path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97">
+</path>
+</svg>52%</span>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind" aria-hidden="true">
+<path d="M12.8 19.6A2 2 0 1 0 14 16H2">
+</path>
+<path d="M17.5 8a2.5 2.5 0 1 1 2 4H2">
+</path>
+<path d="M9.8 4.4A2 2 0 1 1 11 8H2">
+</path>
+</svg>3.3 m/s</span>
+</div>
+</article>
+<article class="forecast-card ">
+<span>10. 11. · 16:50</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud" aria-hidden="true">
+<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z">
+</path>
+</svg>
+<strong>21°</strong>
+<p>구름 조금</p>
+<div>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true">
+<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z">
+</path>
+<path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97">
+</path>
+</svg>47%</span>
+<span>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wind" aria-hidden="true">
+<path d="M12.8 19.6A2 2 0 1 0 14 16H2">
+</path>
+<path d="M17.5 8a2.5 2.5 0 1 1 2 4H2">
+</path>
+<path d="M9.8 4.4A2 2 0 1 1 11 8H2">
+</path>
+</svg>3.9 m/s</span>
+</div>
+</article>
+</div>
+<p class="forecast-source">데모 예보 · 실제 날씨 정보가 아닙니다<span>한국 표준시 (KST)</span>
+</p>
+</section>
+</template>
+<template id="settings-template">
+<div class="modal-backdrop">
+<section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+<div class="modal-heading">
+<h2 id="settings-title">내 드라이브 설정</h2>
+<button class="icon-button" aria-label="설정 닫기">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true">
+<path d="M18 6 6 18">
+</path>
+<path d="m6 6 12 12">
+</path>
+</svg>
+</button>
+</div>
+<label class="setting-label">운전자 이름<input maxlength="12" value="드라이버">
+</label>
+<div class="setting-row">
+<span>경로 강조 색상</span>
+<div class="color-options">
+<button aria-label="민트 경로" aria-pressed="true" style="background: rgb(139, 221, 208);">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true">
+<path d="M20 6 9 17l-5-5">
+</path>
+</svg>
+</button>
+<button aria-label="라벤더 경로" aria-pressed="false" style="background: rgb(166, 183, 255);">
+</button>
+<button aria-label="골드 경로" aria-pressed="false" style="background: rgb(241, 199, 121);">
+</button>
+</div>
+</div>
+<div class="setting-row">
+<span>굵은 경로선</span>
+<button class="toggle " aria-pressed="false" aria-label="굵은 경로선">
+<i>
+</i>
+</button>
+</div>
+<div class="integration-status">
+<h3>서비스 연결</h3>
+<p>
+<span>카카오 지도</span>
+<b>키 설정 필요</b>
+</p>
+<p>
+<span>카카오 길찾기</span>
+<b>키 설정 필요</b>
+</p>
+<p>
+<span>OpenWeatherMap</span>
+<b>키 설정 필요</b>
+</p>
+<small>연결 전에는 데모 지도와 예시 데이터를 제공합니다. API 키는 서버 환경변수에서 설정합니다.</small>
+</div>
+<button class="clear-history">검색 기록 삭제</button>
+</section>
+</div>
+</template>
+<template id="route-template">
+<div class="route-card">
+<div class="route-top">
+<span class="route-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-navigation" aria-hidden="true">
+<polygon points="3 11 22 2 13 21 11 13 3 11">
+</polygon>
+</svg>
+</span>
+<div>
+<small>데모 경로 미리보기</small>
+<strong>서울숲</strong>
+</div>
+<button class="icon-button" aria-label="경로 닫기">
+<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true">
+<path d="M18 6 6 18">
+</path>
+<path d="m6 6 12 12">
+</path>
+</svg>
+</button>
+</div>
+<div class="route-details">
+<strong>18<small>분</small>
+</strong>
+<span>5.2 km</span>
+<span>예시 경로 · 실제 주행용 아님</span>
+</div>
+</div>
+</template>
+<noscript>JavaScript를 켜면 지도, 검색 및 날씨 화면을 사용할 수 있습니다.</noscript>
+</body>
+</html>
