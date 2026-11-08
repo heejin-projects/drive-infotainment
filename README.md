@@ -3,6 +3,10 @@
 Vue 3 · Supabase 기반 차량용 인포테인먼트 웹 앱입니다.
 내비게이션, 날씨, 주행 로그 분석, Gemini AI 챗봇, 프로필 설정을 제공합니다.
 
+## 배포 사이트
+
+[AURA DRIVE 바로가기](https://drive-infotainment.netlify.app)
+
 ## 실행
 
 Node.js **22.12 이상**에서 [연결 설정](docs/run.md)을 완료한 뒤 실행합니다.
