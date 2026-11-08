@@ -1,15 +1,16 @@
-# Local output and optional development tools
-/node_modules/
-/dist/
-/outputs/
-/.sites-runtime/
-/.agents/
-/.codex/
-# Secrets
+# API keys and local settings
 .env*
 !.env.example
 .dev.vars*
-# Logs and OS files
+# Optional tools and generated files
+node_modules/
+.netlify/
+dist/
+test-results/
+playwright-report/
 *.log
 .DS_Store
 Thumbs.db
+
+# Temporary workspace files
+tmp/

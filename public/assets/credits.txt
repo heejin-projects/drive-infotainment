@@ -1,0 +1,11 @@
+Cabin background: cabin-background.jpg
+Photo: The interior of a car with a steering wheel and dashboard
+Photographer: Mathieu Improvisato (@matoovisato)
+Source: https://unsplash.com/photos/the-interior-of-a-car-with-a-steering-wheel-and-dashboard-sQvXW9o35K0
+Image: https://images.unsplash.com/photo-1647866711039-678ab690a98f?auto=format&fit=crop&fm=jpg&q=85&w=2400
+License: Unsplash License (not CC0 / not public domain)
+https://unsplash.com/license
+Verified 2026-10-11: photo listed as free under the Unsplash License, not Unsplash+.
+Free commercial and non-commercial use, including this website background.
+Do not sell unmodified copies or compile images into a competing service.
+Displayed with a CSS dark overlay. Attribution is optional; recorded here for provenance.

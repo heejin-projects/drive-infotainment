@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {PGlite} from '@electric-sql/pglite';
+const alice='11111111-1111-4111-8111-111111111111',bob='22222222-2222-4222-8222-222222222222',root='33333333-3333-4333-8333-333333333333';
+test('Supabase migration enforces roles, log ownership, private chat, atomic imports and storage ownership',async()=>{
+ const db=new PGlite();
+ try{
+ await db.exec(`create role anon;create role authenticated;
+ create schema auth;create table auth.users(id uuid primary key,email text,raw_user_meta_data jsonb);
+ create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+ grant usage on schema auth,public to authenticated,anon;grant execute on function auth.uid() to authenticated,anon;
+ create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+ create table storage.objects(bucket_id text,name text);alter table storage.objects enable row level security;
+ create function storage.foldername(text) returns text[] language sql as $$select string_to_array($1,'/')$$;
+ grant usage on schema storage to authenticated;grant all on storage.objects to authenticated;
+ create publication supabase_realtime;`);
+ await db.exec(await readFile(new URL('../supabase/migrations/202611050001_initial.sql',import.meta.url),'utf8'));
+ for(const [uid,email] of [[alice,'alice@test.local'],[bob,'bob@test.local'],[root,'root@test.local']])await db.query('insert into auth.users values($1,$2,$3)',[uid,email,{nickname:email.split('@')[0],role:'superadmin'}]);
+ assert.equal((await db.query('select role from profiles where uid=$1',[alice])).rows[0].role,'user');
+ await db.query("update profiles set role='superadmin' where uid=$1",[root]);
+ const as=async uid=>{await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[uid]);await db.exec('set role authenticated');};
+ await as(alice);
+ assert.equal((await db.query('select * from profiles')).rows.length,1);
+ await assert.rejects(db.exec("update profiles set role='superadmin'"),/permission denied/);
+ await assert.rejects(db.query("select set_member_role($1,'admin')",[bob]),/권한/);
+ const log={id:'batch_1',source:{log:`[2026-01-01 00:00:00 | ${alice} | INFO | Speed=10]`},parsed:{user:bob,metrics:{speed:10}}};
+ await db.query('select save_telematics_logs($1)',[[log]]);
+ await db.query('select save_telematics_logs($1)',[[log]]);
+ assert.equal((await db.query('select * from raw_telematics_logs')).rows.length,1);
+ assert.equal((await db.query('select * from telematics_logs')).rows[0].driver_uid,alice);
+ await assert.rejects(db.query('select save_telematics_logs($1)',[[{...log,id:'batch_2'},{id:'bad',source:{log:''},parsed:{}}]]),/잘못된/);
+ assert.equal((await db.query('select * from raw_telematics_logs')).rows.length,1);
+ await db.query('insert into chat_turns(id,owner_id,question) values($1,$2,$3)',['turn',alice,'question']);
+ let result=await db.query("update chat_turns set status='pending' where id='turn' and version=1 returning version");assert.equal(Number(result.rows[0].version),2);
+ assert.equal((await db.query("update chat_turns set status='pending' where id='turn' and version=1 returning version")).rows.length,0);
+ await db.query("insert into storage.objects values('profile-images',$1)",[alice+'/avatar/test.jpg']);
+ await assert.rejects(db.query("insert into storage.objects values('profile-images',$1)",[bob+'/avatar/test.jpg']),/row-level security/);
+ await as(bob);
+ for(const table of ['profiles','raw_telematics_logs','telematics_logs','chat_turns'])assert.equal((await db.query('select * from '+table)).rows.length,table==='profiles'?1:0);
+ await assert.rejects(db.query('insert into chat_turns(id,owner_id,question) values($1,$2,$3)',['forged',alice,'question']),/row-level security/);
+ await as(root);await db.query("select set_member_role($1,'admin')",[bob]);
+ await assert.rejects(db.query("select set_member_role($1,'user')",[root]),/권한/);
+ await as(bob);assert.equal((await db.query('select * from telematics_logs')).rows.length,1);assert.equal((await db.query('select * from chat_turns')).rows.length,0);
+ await db.exec('reset role;set role anon');await assert.rejects(db.query('select * from profiles'),/permission denied/);
+ await assert.rejects(db.query('select save_telematics_logs($1)',[[log]]),/permission denied/);
+ }finally{await db.close();}
+});
