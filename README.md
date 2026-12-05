@@ -25,6 +25,5 @@ npm run dev
 - [Netlify 배포](docs/netlify.md)
 - [기능·기술·폴더 구조](docs/overview.md)
 - [Supabase 설정·계정·예제 로그](docs/supabase.md)
-- [원본 명세서](docs/명세서/)
 
 이미지 출처: [credits.txt](public/assets/credits.txt) · 외부 라이선스: [public/vendor/](public/vendor/)
